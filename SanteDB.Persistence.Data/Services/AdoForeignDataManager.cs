@@ -277,13 +277,13 @@ namespace SanteDB.Persistence.Data.Services
                                     {
                                         irpc2.ProgressChanged -= progressRelay;
                                     }
+                                }
 
-                                    // Reject stream
-                                    if (rejectStream.Position > 0)
-                                    {
-                                        rejectStream.Seek(0, SeekOrigin.Begin);
-                                        existing.RejectStreamKey = this.m_streamManager.Add(rejectStream);
-                                    }
+                                // Reject stream
+                                if (rejectStream.Position > 0)
+                                {
+                                    rejectStream.Seek(0, SeekOrigin.Begin);
+                                    existing.RejectStreamKey = this.m_streamManager.Add(rejectStream);
                                 }
                             }
                         }

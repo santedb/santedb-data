@@ -247,11 +247,13 @@ namespace SanteDB.Persistence.Data.Services
 
                         var passwordpeppers = GetPepperCombos(response);
 
-                        if (!ctx.Any<DbSecurityUser>(usr => 
-                            usr.UserName == userName && 
-                            usr.ObsoletionTime == null && 
-                            passwordpeppers.Contains(usr.Password)))
+                        if (!ctx.Any<DbSecurityUser>(usr =>
+                           usr.Key == dbuser.Key &&
+                           usr.ObsoletionTime == null &&
+                           passwordpeppers.Contains(usr.Password)))
+                        {
                             throw new InvalidIdentityAuthenticationException("SDBAUTH006: User password does not match.");
+                        }
 
                     }
                     else if (ischallengetfamechanism)
@@ -274,6 +276,7 @@ namespace SanteDB.Persistence.Data.Services
 
                         if (!ctx.Any<DbSecurityUserChallengeAssoc>(challenge =>
                             challenge.ChallengeKey == challengeKey &&
+                            challenge.UserKey == dbuser.Key &&
                             challenge.ExpiryTime > authenticationTime &&
                             challengeresponsepeppers.Contains(challenge.ChallengeResponse)))
                             throw new InvalidIdentityAuthenticationException("SDBAUTH007: Security challenge is invalid or expired.");
